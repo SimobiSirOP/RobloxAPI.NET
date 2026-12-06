@@ -28,8 +28,8 @@ public abstract class BaseOperation : ApiBaseData, IOperation
         {
             T? result = null;
             result = await client.ThrowIfNull().SendRequest(operationRequest);
-            if (result.IsCompleted())
-                return result!;
+            if (result!.IsCompleted())
+                return result;
             await Task.Delay(OperationOptions.TimeBetweenAttempts);
         }
 

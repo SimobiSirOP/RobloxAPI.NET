@@ -4,9 +4,9 @@ namespace RobloxCloudApi.APITypes.AuthenticationTypes;
 
 public class TokenExchangeResponse
 {
-    [JsonPropertyName("access_token")] public string AccessToken { get; set; }
+    [JsonPropertyName("access_token")] public string? AccessToken { get; set; }
 
-    [JsonPropertyName("refresh_token")] public string RefreshToken { get; set; }
+    [JsonPropertyName("refresh_token")] public string? RefreshToken { get; set; }
 
     [JsonPropertyName("expires_in")] public long ExpiresIn { get; set; }
 

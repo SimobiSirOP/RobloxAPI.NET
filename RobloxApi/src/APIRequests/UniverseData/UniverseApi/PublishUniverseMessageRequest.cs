@@ -14,7 +14,7 @@ internal class PublishUniverseMessageRequest : RequestBase<object>
 
     [JsonIgnore] public long UniverseId { get; set; }
 
-    [JsonPropertyName("topic")] public string Topic { get; set; }
+    [JsonPropertyName("topic")] public string? Topic { get; set; }
 
-    [JsonPropertyName("message")] public string Message { get; set; }
+    [JsonPropertyName("message")] public string? Message { get; set; }
 }

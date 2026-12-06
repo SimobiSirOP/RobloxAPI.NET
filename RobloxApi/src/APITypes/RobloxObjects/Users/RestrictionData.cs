@@ -50,7 +50,7 @@ public class GameJoinRestriction
 {
     [JsonPropertyName("active")] public bool Active { get; set; }
 
-    [JsonPropertyName("displayReason")] public string? DisplayReason { get; set; }
+    [JsonPropertyName("displayReason")] public string DisplayReason { get; set; } = string.Empty;
 
     [JsonPropertyName("duration")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -68,5 +68,6 @@ public class GameJoinRestriction
 
     [JsonPropertyName("startTime")]
     [JsonConverter(typeof(DateTimeIso8601Converter))]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public DateTimeOffset? StartTime { get; set; }
 }

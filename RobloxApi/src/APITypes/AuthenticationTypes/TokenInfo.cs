@@ -2,23 +2,24 @@
 
 namespace RobloxCloudApi.APITypes.AuthenticationTypes;
 
+// TODO Implement OAUTH
 public class TokenInfo
 {
     [JsonPropertyName("active")] public bool Active { get; set; }
 
-    [JsonPropertyName("jti")] public string Jti { get; set; }
+    [JsonPropertyName("jti")] public string? Jti { get; set; }
 
-    [JsonPropertyName("iss")] public string Iss { get; set; }
+    [JsonPropertyName("iss")] public string? Iss { get; set; }
 
     [JsonPropertyName("token_type")] public OAuthTokenTypeEnum TokenType { get; set; }
 
-    [JsonPropertyName("client_id")] public string ClientId { get; set; }
+    [JsonPropertyName("client_id")] public string? ClientId { get; set; }
 
-    [JsonPropertyName("aud")] public string Aud { get; set; }
+    [JsonPropertyName("aud")] public string? Aud { get; set; }
 
-    [JsonPropertyName("sub")] public string Sub { get; set; }
+    [JsonPropertyName("sub")] public string? Sub { get; set; }
 
-    [JsonPropertyName("scope")] public string Scope { get; set; }
+    [JsonPropertyName("scope")] public string? Scope { get; set; }
 
     [JsonPropertyName("exp")] public long Exp { get; set; }
 

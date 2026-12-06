@@ -1,4 +1,5 @@
-﻿using RobloxCloudApi.APIRequests.Badges;
+﻿using System.Diagnostics.CodeAnalysis;
+using RobloxCloudApi.APIRequests.Badges;
 using RobloxCloudApi.APITypes;
 using RobloxCloudApi.APITypes.RobloxObjects.Badges;
 using RobloxCloudApi.APITypes.TypeBases;
@@ -29,6 +30,7 @@ public class BadgesApi : RobloxClientMethodsBase
         }))!;
     }
 
+    [MemberNotNull()]
     public async Task<OldListResponseBase<RobloxBadgeIcon>> GetMultipleBadgeIcons(
         long[] badgeIds,
         bool isCurcular = true,

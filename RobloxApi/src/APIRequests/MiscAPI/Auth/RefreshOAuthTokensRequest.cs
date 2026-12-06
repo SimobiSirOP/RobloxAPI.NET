@@ -4,6 +4,7 @@ using RobloxCloudApi.APITypes.AuthenticationTypes;
 
 namespace RobloxCloudApi.APIRequests.MiscAPI.Auth;
 
+// TODO Implement OAUTH
 internal class RefreshOAuthTokensRequest : RequestBase<TokenExchangeResponse>
 {
     [JsonIgnore] public override HttpMethod HttpMethod { get; } = HttpMethod.Post;
@@ -14,7 +15,7 @@ internal class RefreshOAuthTokensRequest : RequestBase<TokenExchangeResponse>
 
     [JsonPropertyName("grant_type")] public string? GrantType { get; set; } = "refresh_token";
 
-    [JsonPropertyName("client_id")] public string CliendId { get; set; }
+    [JsonPropertyName("client_id")] public string? CliendId { get; set; }
 
     [JsonPropertyName("client_secret")] public string? ClientSecret { get; set; }
 }

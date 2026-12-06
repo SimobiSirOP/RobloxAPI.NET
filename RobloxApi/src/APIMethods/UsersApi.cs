@@ -50,7 +50,7 @@ public class UsersApi : RobloxClientMethodsBase
             return null;
         // Validating, because it also checks for previous usernames
         foreach (var robloxUser in robloxUsers)
-            if (robloxUser.Username!.ToLower() == username.ToLower())
+            if (string.Equals(robloxUser.Username, username, StringComparison.InvariantCultureIgnoreCase))
                 return robloxUser;
         return null;
     }
@@ -90,7 +90,7 @@ public class UsersApi : RobloxClientMethodsBase
     ///     Generate a thumbnail for a user
     /// </summary>
     /// <param name="userId">A Roblox user id</param>
-    /// <param name="size">A image size <see cref="RobloxThumbnailSize"> </param>
+    /// <param name="size">A image size <see cref="RobloxThumbnailSize"/> </param>
     /// <param name="format">A JPG or PNG format of generated image</param>
     /// <param name="shape">A Round of Square shape of a image</param>
     /// <param name="shouldWait">Should this operation automatically wait for its end</param>
@@ -123,7 +123,7 @@ public class UsersApi : RobloxClientMethodsBase
     public async Task<RestrictionList> ListRestrictedUsersInUniverse(
         long universeId,
         int maxPageSize = 10,
-        string pageToken = null!)
+        string? pageToken = null!)
     {
         var result = (await _client.ThrowIfNull().SendRequest(new ListUserRestrictionsRequest
         {
@@ -235,7 +235,7 @@ public class UsersApi : RobloxClientMethodsBase
         long universeId,
         bool active,
         RobloxDuration? duration,
-        string? displayReason,
+        string displayReason,
         string? privateReason,
         bool excludeAlts = false,
         bool inherited = true)
@@ -245,7 +245,7 @@ public class UsersApi : RobloxClientMethodsBase
             Active = active,
             Duration = duration,
             DisplayReason = displayReason,
-            PrivateReason = privateReason,
+            PrivateReason = privateReason ?? displayReason,
             ExcludeAltAccounts = excludeAlts,
             Inherited = inherited
         };
@@ -271,7 +271,7 @@ public class UsersApi : RobloxClientMethodsBase
         long userId,
         long universeId,
         RobloxDuration? duration,
-        string? displayReason = "You have been banned!",
+        string displayReason = "You have been banned!",
         string? privateReason = null,
         bool excludeAlts = false)
     {
@@ -290,7 +290,7 @@ public class UsersApi : RobloxClientMethodsBase
     public async Task<RestrictionData> UnbanUserFromUniverse(
         long userId,
         long universeId,
-        string? displayReason = null,
+        string displayReason = "",
         string? privateReason = null)
     {
         return await SetUserRestrictionsInUniverse(userId, universeId, false, null, displayReason,

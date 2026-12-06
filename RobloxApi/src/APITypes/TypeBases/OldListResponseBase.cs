@@ -9,11 +9,10 @@ public class OldListResponseBase<T>
 
     [JsonPropertyName("nextPageCursor")] public string? NextPageCursor { get; set; }
 
-    [JsonPropertyName("data")] public virtual T[]? List { get; set; }
+    [JsonPropertyName("data")] public virtual T[] List { get; set; } = Array.Empty<T>();
 
-    public T[]? AsArray()
+    public T[] AsArray()
     {
-        if (List == null) return null;
         return List;
     }
 }

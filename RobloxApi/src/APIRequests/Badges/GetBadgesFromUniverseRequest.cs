@@ -17,7 +17,7 @@ internal class GetBadgesFromUniverseRequest : OldListRequestBase<OldListResponse
 
     [QueryParameter("sortOrder")]
     [QueryEnumToString]
-    public RobloxBadgesSortOrder SortOrder { get; set; }
+    public new RobloxBadgesSortOrder SortOrder { get; set; }
 }
 
 public enum RobloxBadgesSortOrder
