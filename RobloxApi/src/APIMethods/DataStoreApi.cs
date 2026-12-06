@@ -221,13 +221,13 @@ public class DataStoresApi : RobloxClientMethodsBase
     /// <param name="scopeId">A scope of DataStore if needed</param>
     /// <param name="entryId">An ID of DataStore entry</param>
     /// <returns>An instance of <see cref="DataStoreEntry" /></returns>
-    public async Task<DataStoreEntry> GetDataStoreEntry(
+    public async Task<DataStoreEntry<T>> GetDataStoreEntry<T>(
         long universeId,
         string dataStoreId,
         string entryId,
         string? scopeId = null)
     {
-        return await _client.ThrowIfNull().SendRequest(new GetDataStoreEntryRequest
+        return await _client.ThrowIfNull().SendRequest(new GetDataStoreEntryRequest<T>
         {
             DataStoreId = dataStoreId,
             UniverseId = universeId,
@@ -248,20 +248,21 @@ public class DataStoresApi : RobloxClientMethodsBase
     /// <param name="attributes">A DataStore attributes</param>
     /// <param name="eTag">Etag of a DataStore</param>
     /// <param name="allowMissing">Specifies if updating entry should automatically create it if it doesn't exist</param>
+    /// <typeparam name="T">Object type to serialize datastore value from</typeparam>
     /// <returns>An updated instance of <see cref="DataStoreEntry" /></returns>
-    public async Task<DataStoreEntry> UpdateDataStoreEntry(
+    public async Task<DataStoreEntry<T>> UpdateDataStoreEntry<T>(
         long universeId,
         string dataStoreId,
         string entryId,
         string? scopeId,
-        object value,
+        T value,
         long[] dataStoreUsersIds,
         bool allowMissing = false,
         object? attributes = null,
         string? eTag = null
     )
     {
-        return await _client.ThrowIfNull().SendRequest(new UpdateDataStoreEntryRequest
+        return await _client.ThrowIfNull().SendRequest(new UpdateDataStoreEntryRequest<T>
         {
             UniverseId = universeId,
             DataStoreId = dataStoreId,
@@ -287,19 +288,20 @@ public class DataStoresApi : RobloxClientMethodsBase
     /// <param name="attributes">A DataStore attributes</param>
     /// <param name="eTag">Etag of a DataStore</param>
     /// <param name="allowMissing">Specifies if updating entry should automatically create it if it doesn't exist</param>
+    /// <typeparam name="T">Object type to serialize datastore value from</typeparam>
     /// <returns>An updated instance of <see cref="DataStoreEntry" /></returns>
-    public async Task<DataStoreEntry> UpdateDataStoreEntry(
+    public async Task<DataStoreEntry<T>> UpdateDataStoreEntry<T>(
         long universeId,
         string dataStoreId,
         string entryId,
-        object value,
+        T value,
         long[] dataStoreUsersIds,
         object? attributes = null,
         string? eTag = null,
         bool allowMissing = false
     )
     {
-        return await UpdateDataStoreEntry(universeId, dataStoreId, entryId, null, value, dataStoreUsersIds,
+        return await UpdateDataStoreEntry<T>(universeId, dataStoreId, entryId, null, value, dataStoreUsersIds,
             allowMissing,
             attributes, eTag);
     }
@@ -339,19 +341,20 @@ public class DataStoresApi : RobloxClientMethodsBase
     /// <param name="dataStoreUsersIds">A list of User id's affected by dataStore</param>
     /// <param name="attributes">A DataStore attributes</param>
     /// <param name="eTag">Etag of a DataStore</param>
+    /// <typeparam name="T">Object type to serialize datastore value from</typeparam>
     /// <returns>An instance of new <see cref="DataStoreEntry" /></returns>
-    public async Task<DataStoreEntry> CreateDataStoreEntry(
+    public async Task<DataStoreEntry<T>> CreateDataStoreEntryScoped<T>(
         long universeId,
         string dataStoreId,
         string entryId,
-        string? scopeId,
-        object value,
+        string scopeId,
+        T value,
         long[] dataStoreUsersIds,
         object? attributes = null,
         string? eTag = null
     )
     {
-        return await _client.ThrowIfNull().SendRequest(new CreateDataStoreEntryRequest
+        return await _client.ThrowIfNull().SendRequest(new CreateDataStoreEntryRequest<T>
         {
             UniverseId = universeId,
             DataStoreId = dataStoreId,
@@ -363,6 +366,7 @@ public class DataStoresApi : RobloxClientMethodsBase
             ETag = eTag
         });
     }
+    
 
     /// <summary>
     ///     Use this method to create a new a DataStore Entry
@@ -374,21 +378,32 @@ public class DataStoresApi : RobloxClientMethodsBase
     /// <param name="dataStoreUsersIds">A list of User id's affected by dataStore</param>
     /// <param name="attributes">A DataStore attributes</param>
     /// <param name="eTag">Etag of a DataStore</param>
+    /// <typeparam name="T">Object type to serialize datastore value from</typeparam>
     /// <returns>An instance of new <see cref="DataStoreEntry" /></returns>
-    public async Task<DataStoreEntry> CreateDataStoreEntry(
+    public async Task<DataStoreEntry<T>> CreateDataStoreEntry<T>(
         long universeId,
         string dataStoreId,
         string entryId,
-        object value,
+        T value,
         long[] dataStoreUsersIds,
         object? attributes = null,
         string? eTag = null
     )
     {
-        return await CreateDataStoreEntry(universeId, dataStoreId, entryId, null, value, dataStoreUsersIds,
-            attributes, eTag);
+        return await _client.ThrowIfNull().SendRequest(new CreateDataStoreEntryRequest<T>
+        {
+            UniverseId = universeId,
+            DataStoreId = dataStoreId,
+            EntryId = entryId,
+            ScopeId = null,
+            Value = value,
+            Attributes = attributes,
+            Users = dataStoreUsersIds,
+            ETag = eTag
+        });
     }
-
+    
+    
     /// <summary>
     ///     Use this method to create a new a DataStore Entry
     /// </summary>
@@ -399,8 +414,9 @@ public class DataStoresApi : RobloxClientMethodsBase
     /// <param name="amount">New value of dataStoreEntry (Serialized JSON)</param>
     /// <param name="dataStoreUsersIds">A list of User id's affected by dataStore</param>
     /// <param name="attributes">A DataStore attributes</param>
+    /// <typeparam name="T">Object type to serialize datastore from</typeparam>
     /// <returns>An updated instance of <see cref="DataStoreEntry" /></returns>
-    public async Task<DataStoreEntry> IncrementDataStoreEntry(
+    public async Task<DataStoreEntry<T>> IncrementDataStoreEntry<T>(
         long universeId,
         string dataStoreId,
         string entryId,
@@ -410,7 +426,7 @@ public class DataStoresApi : RobloxClientMethodsBase
         object? attributes = null
     )
     {
-        return await _client.ThrowIfNull().SendRequest(new IncrementDataStoreEntryRequest
+        return await _client.ThrowIfNull().SendRequest(new IncrementDataStoreEntryRequest<T>
         {
             UniverseId = universeId,
             DataStoreId = dataStoreId,
@@ -431,8 +447,9 @@ public class DataStoresApi : RobloxClientMethodsBase
     /// <param name="amount">New value of dataStoreEntry (Serialized JSON)</param>
     /// <param name="dataStoreUsersIds">A list of User id's affected by dataStore</param>
     /// <param name="attributes">A DataStore attributes</param>
+    /// <typeparam name="T">Object type to serialize datastore value from</typeparam>
     /// <returns>An updated instance of <see cref="DataStoreEntry" /></returns>
-    public async Task<DataStoreEntry> IncrementDataStoreEntry(
+    public async Task<DataStoreEntry<T>> IncrementDataStoreEntry<T>(
         long universeId,
         string dataStoreId,
         string entryId,
@@ -441,7 +458,7 @@ public class DataStoresApi : RobloxClientMethodsBase
         object? attributes = null
     )
     {
-        return await IncrementDataStoreEntry(universeId, dataStoreId, entryId, null, amount, dataStoreUsersIds);
+        return await IncrementDataStoreEntry<T>(universeId, dataStoreId, entryId, null, amount, dataStoreUsersIds);
     }
 
     public async Task<SnapshotResult> SnapshotDataStores(

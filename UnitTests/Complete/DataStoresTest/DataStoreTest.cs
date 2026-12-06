@@ -10,9 +10,18 @@ namespace UnitTests.Complete.DataStoresTest;
 [NonParallelizable]
 public class DataStoreTest
 {
+    
     private readonly string _dataStoreName = "TestDataStore";
     private readonly string _dataStoreEntry = "TestDataEntry";
     private readonly long[] _dataStoreUsers = new  long[] { 1,  597256084};
+    
+    [OneTimeSetUp]
+    public async Task SetupOneTime()
+    {
+        //Ensure deleted datastore
+        await Globals.Client.DataStores.DeleteDataStore(Globals.TestUniverseId, _dataStoreName);
+        
+    }
     
     [Test]
     [Order(0)]
@@ -34,6 +43,7 @@ public class DataStoreTest
     [NonParallelizable]
     public async Task AddNewValueToDataStore()
     {
+        
         const string dataStoreValue = "TestValue";
         var result = await Globals.Client.DataStores.CreateDataStoreEntry(
             Globals.TestUniverseId, _dataStoreName, _dataStoreEntry, dataStoreValue, _dataStoreUsers);
@@ -44,6 +54,38 @@ public class DataStoreTest
         Assert.That(result.State, Is.EqualTo(DataStoreState.ACTIVE), "State doesn't match");
         Assert.Pass("Result: " + result.Value.ToString());
     }
+    
+    
+    private record ComplexEntryTestT(string Name, int Value);
+    
+    [Test]
+    [Order(1)]
+    [NonParallelizable]
+    public async Task AddComplexValueToDataStore()
+    {
+        
+        
+        const string dataStoreValue = "TestValue";
+        const string dataStoreComplexentry = "ComplexEntry";
+        
+        // example type
+        var dataStoreComplexValue = new ComplexEntryTestT("Test", 1);
+        
+        
+        await Globals.Client.DataStores.DeleteDataStoreEntry(Globals.TestUniverseId, _dataStoreName, dataStoreComplexentry);
+        
+        var result = await Globals.Client.DataStores.CreateDataStoreEntry(
+            Globals.TestUniverseId, _dataStoreName, dataStoreComplexentry, dataStoreComplexValue, _dataStoreUsers);
+        
+        
+        Assert.That(result.Value, Is.EqualTo(dataStoreComplexValue), "Values doesn't match");
+        Assert.That(result.State, Is.EqualTo(DataStoreState.ACTIVE), "State doesn't match");
+        
+        
+        
+        Assert.Pass("Result: " + result.Value.ToString());
+    }
+    
     
     [Test]
     [Order(2)]
@@ -66,12 +108,12 @@ public class DataStoreTest
     [NonParallelizable]
     public async Task IncrementDataStore()
     {
-        var result = await Globals.Client.DataStores.IncrementDataStoreEntry(
+        var result = await Globals.Client.DataStores.IncrementDataStoreEntry<double>(
             Globals.TestUniverseId, _dataStoreName, _dataStoreEntry, 5, _dataStoreUsers);
         
         
         Assert.That(result.Id, Is.EqualTo(_dataStoreEntry));
-        Assert.That(result.Value!.ToString(), Is.EqualTo(5.ToString()));
+        Assert.That(result.Value!.ToString(), Is.EqualTo("5"));
         Assert.That(result.State, Is.EqualTo(DataStoreState.ACTIVE));
         Assert.Pass();
     }
@@ -79,13 +121,13 @@ public class DataStoreTest
     [Test]
     [Order(4)]
     [NonParallelizable]
-    public async Task DeleteDataStoreEntry()
+    public async Task DeleteDataStoreEntries()
     {
 
-        await Globals.Client.DataStores.GetDataStoreEntry(Globals.TestUniverseId, _dataStoreName,  _dataStoreEntry);
+        await Globals.Client.DataStores.GetDataStoreEntry<object>(Globals.TestUniverseId, _dataStoreName,  _dataStoreEntry);
         await Globals.Client.DataStores.DeleteDataStoreEntry(Globals.TestUniverseId, _dataStoreName, _dataStoreEntry);
         
-        Assert.ThrowsAsync(typeof(RobloxApiException), async () => await Globals.Client.DataStores.GetDataStoreEntry(Globals.TestUniverseId, _dataStoreName, _dataStoreEntry));
+        Assert.ThrowsAsync(typeof(RobloxApiException), async () => await Globals.Client.DataStores.GetDataStoreEntry<object>(Globals.TestUniverseId, _dataStoreName, _dataStoreEntry));
         Assert.Pass();
     }
     

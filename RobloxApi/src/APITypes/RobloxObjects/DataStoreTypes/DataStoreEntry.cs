@@ -5,7 +5,7 @@ using RobloxCloudApi.Helpers.JsonConverters.RequestV2Helpers;
 
 namespace RobloxCloudApi.APITypes.RobloxObjects.DataStoreTypes;
 
-public class DataStoreEntry : ApiBaseData
+public class DataStoreEntry<T> : ApiBaseData
 {
     /// <summary>
     ///     State of an entry
@@ -30,10 +30,10 @@ public class DataStoreEntry : ApiBaseData
     [JsonPropertyName("etag")] public string? ETag { get; set; }
 
     /// <summary>
-    ///     Serialized value of a entry
+    ///     Serialized value of an entry
     /// </summary>
     [JsonPropertyName("value")]
-    public object? Value { get; set; }
+    public T? Value { get; set; }
 
     [JsonPropertyName("id")] public string? Id { get; set; }
 
@@ -43,3 +43,6 @@ public class DataStoreEntry : ApiBaseData
 
     [JsonPropertyName("attributes")] public object? Attributes { get; set; }
 }
+
+public class DataStoreEntry : DataStoreEntry<object>
+{ }

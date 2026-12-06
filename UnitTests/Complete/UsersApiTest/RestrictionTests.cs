@@ -52,7 +52,7 @@ public class RestrictionTests
         [Order(2)]
         public async Task TestUserListRestriction()
         {
-            var ban = await _client.Users.ListRestrictionLogsByUser(Globals.TestUniverseId, _testUser.UserId);
+            var ban = await _client.Users.ListRestrictionLogsByUser(Globals.TestUniverseId, _testUser.UserId, 4);
 
             if (ban.List == null)
             {

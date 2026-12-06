@@ -12,7 +12,7 @@ namespace UnitTests.Complete.UniverseRequestsTesting;
 [TestFixture]
 public class LuauExecutionTest
 {
-    //[LanguageInjection("Lua")]
+    [LanguageInjection("Luau")]
     public static string Script = """
 
                  local test = {}
@@ -29,8 +29,6 @@ public class LuauExecutionTest
     {
         var placeIdList = await Globals.Client.Universe.GetUniversePlaces(Globals.TestUniverseId);
         long testingPlaceId = placeIdList.List!.First().Id!.Value;
-
-        
         
         var operation = await Globals.Client.LuauExecution.RunLuauExecution(
             Globals.TestUniverseId, 

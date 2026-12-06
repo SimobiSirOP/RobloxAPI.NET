@@ -7,7 +7,7 @@ using RobloxCloudApi.Helpers.JsonConverters.RequestV2Helpers;
 namespace RobloxCloudApi.APIRequests.DataStores;
 
 [ApiTokenAuth]
-internal class UpdateDataStoreEntryRequest : RequestBase<DataStoreEntry>
+internal class UpdateDataStoreEntryRequest<T> : RequestBase<DataStoreEntry<T>>
 {
     [JsonIgnore] public override HttpMethod HttpMethod { get; } = HttpMethod.Patch;
 

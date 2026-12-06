@@ -10,19 +10,19 @@ public class RobloxBadge
 
     [JsonPropertyName("name")] public string Name { get; set; }
 
-    [JsonPropertyName("description")] public string Description { get; set; }
+    [JsonPropertyName("description")] public string? Description { get; set; }
 
-    [JsonPropertyName("displayName")] public string DisplayName { get; set; }
+    [JsonPropertyName("displayName")] public string? DisplayName { get; set; }
 
     [JsonPropertyName("displayDescription")]
-    public string DisplayDescription { get; set; }
+    public string? DisplayDescription { get; set; }
 
     [JsonPropertyName("enabled")] public bool Enabled { get; set; }
 
-    [JsonPropertyName("iconImageId")] public long IconImageId { get; set; }
+    [JsonPropertyName("iconImageId")] public long? IconImageId { get; set; }
 
     [JsonPropertyName("displayIconImageId")]
-    public long DisplayIconImageId { get; set; }
+    public long? DisplayIconImageId { get; set; }
 
     [JsonPropertyName("created")]
     [JsonConverter(typeof(DateTimeIso8601Converter))]
@@ -32,13 +32,13 @@ public class RobloxBadge
     [JsonConverter(typeof(DateTimeIso8601Converter))]
     public DateTimeOffset Updated { get; set; }
 
-    [JsonPropertyName("statistics")] public RobloxBadgeStatistics Statistics { get; set; }
+    [JsonPropertyName("statistics")] public RobloxBadgeStatistics? Statistics { get; set; }
 
     /// <summary>
     ///     CAUTION. Contains only the id, name, and rootPlaceId of the universe that the badge is awarded in.
     /// </summary>
     [JsonPropertyName("awardingUniverse")]
-    public RobloxUniverse AwardingUniverse { get; set; }
+    public RobloxUniverse? AwardingUniverse { get; set; }
 }
 
 public class RobloxBadgeStatistics
