@@ -1,4 +1,6 @@
-﻿namespace RobloxCloudApi.ErrorHandling.Exceptions;
+﻿using RobloxCloudApi.APITypes;
+
+namespace RobloxCloudApi.ErrorHandling.Exceptions;
 
 public class RobloxApiException : Exception
 {
@@ -6,11 +8,11 @@ public class RobloxApiException : Exception
     {
     }
 
-    public RobloxApiException(string message) : base(message)
+    public RobloxApiException(HttpResponseMessage response, string message) : base(message)
     {
     }
 
-    public RobloxApiException(string message, Exception inner) : base(message, inner)
+    public RobloxApiException(HttpResponseMessage response, string message, Exception inner) : base(message, inner)
     {
     }
 }

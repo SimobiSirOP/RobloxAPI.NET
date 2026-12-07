@@ -31,7 +31,6 @@ public class ThumbnailApi : RobloxClientMethodsBase
         RobloxThumbnailShape shape = RobloxThumbnailShape.ROUND,
         bool shouldWait = true)
     {
-        if (format == RobloxThumbnailFormat.WEBP) throw new RobloxApiException("WebP format is not supported.");
         var uncompletedOperation = (await _client.ThrowIfNull().SendRequest(new GenerateUserThumbnailRequest
         {
             UserId = userId,

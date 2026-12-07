@@ -70,10 +70,7 @@ public class RobloxApiClient : IRobloxApiClient
             {
                 throw new TimeoutException("Request timed out: ", exception);
             }
-            catch (Exception exception)
-            {
-                throw new RobloxApiException("Exception occurred during a request to Roblox API:", exception);
-            }
+            
 
             using (httpResponseMessage)
             {
@@ -87,7 +84,7 @@ public class RobloxApiClient : IRobloxApiClient
                         continue;
                     }
 
-                    throw new RobloxApiException(await ErrorParser.GetErrorString(httpResponseMessage));
+                    throw new RobloxApiException(httpResponseMessage, await ErrorParser.GetErrorString(httpResponseMessage));
                 }
 
                 return Serializer.SerializeFromString<TResponse>(

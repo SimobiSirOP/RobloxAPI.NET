@@ -90,7 +90,7 @@ public class UniverseApi : RobloxClientMethodsBase
         long? bleedOffDurationMinutes = null)
     {
         if (bleedOffServer != null && bleedOffDurationMinutes == null)
-            throw new RobloxApiException("bleedOffDurationMinutes must be provided when bleedOffServer is true");
+            throw new RobloxApiClientException("bleedOffDurationMinutes must be provided when bleedOffServer is true");
 
         await _client.ThrowIfNull().SendRequest(
             new RestartUniverseServersRequest
@@ -112,7 +112,7 @@ public class UniverseApi : RobloxClientMethodsBase
     public async Task<RobloxUniverse> UpdateUniverse(RobloxUniverse universe)
     {
         if (universe.UniverseId == 0)
-            throw new RobloxApiException("Universe ID must be provided");
+            throw new RobloxApiClientException("Universe ID must be provided");
 
         return (await _client.ThrowIfNull().SendRequest(new UpdateUniverseRequest
         {
@@ -138,6 +138,15 @@ public class UniverseApi : RobloxClientMethodsBase
             VrEnabled = universe.VrEnabled,
             PrivateServerPriceRobux = universe.PrivateServerPriceRobux,
             TemplateRootPlace = universe.RootPlace
+        }))!;
+    }
+    
+    public async Task<OldWrappedResponseBase<GameData>> GetGameDataFromUniverse(long[] universeIds, string? fields = null)
+    {
+        return (await _client.ThrowIfNull().SendRequest(new GetGameDetailsRequest
+        {
+            UniverseIds = universeIds,
+            Fields = fields
         }))!;
     }
 }
