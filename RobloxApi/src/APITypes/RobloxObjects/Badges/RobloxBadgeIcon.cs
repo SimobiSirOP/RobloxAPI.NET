@@ -3,7 +3,7 @@ using RobloxCloudApi.APITypes.Operations;
 
 namespace RobloxCloudApi.APITypes.RobloxObjects.Badges;
 
-public class RobloxBadgeIcon : BaseOperation
+public class RobloxIconData : BaseOperation
 {
     [JsonPropertyName("imageId")] public string ImageId { get; set; } = null!;
 

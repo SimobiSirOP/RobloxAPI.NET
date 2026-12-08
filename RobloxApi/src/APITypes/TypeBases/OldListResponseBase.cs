@@ -2,7 +2,7 @@
 
 namespace RobloxCloudApi.APITypes.TypeBases;
 
-public class OldListResponseBase<T>
+public class V1ListResponse<T>
 {
     [JsonPropertyName("previousPageCursor")]
     public string? PreviousPageCursor { get; set; }

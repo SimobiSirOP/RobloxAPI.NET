@@ -4,7 +4,7 @@ using RobloxCloudApi.APITypes.TypeBases;
 
 namespace RobloxCloudApi.APIRequests.Badges;
 
-internal class GetBadgeIconsRequest : OldListRequestBase<OldListResponseBase<RobloxBadgeIcon>>
+internal class GetBadgeIconsRequest : V1ListRequest<V1ListResponse<RobloxIconData>>
 {
     [JsonIgnore] public override HttpMethod HttpMethod { get; } = HttpMethod.Get;
 

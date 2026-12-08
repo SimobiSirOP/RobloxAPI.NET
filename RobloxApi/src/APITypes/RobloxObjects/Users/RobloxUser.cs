@@ -11,6 +11,10 @@ public class RobloxUser
     [JsonPropertyName("name")] public string Username { get; set; } = null!;
 
     [JsonPropertyName("displayName")] public string? DisplayName { get; set; }
+    
+    [JsonPropertyName("previousUsernames")]
+    public string[]? PreviousUsernames { get; set; }
+    
 
     public override string ToString()
     {

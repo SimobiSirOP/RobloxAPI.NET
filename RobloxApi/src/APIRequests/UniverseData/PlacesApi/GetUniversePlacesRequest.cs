@@ -6,7 +6,7 @@ using RobloxCloudApi.APITypes.TypeBases;
 namespace RobloxCloudApi.APIRequests.UniverseData.PlacesApi;
 
 [NoAuth]
-internal class GetUniversePlacesRequest : OldListRequestBase<OldListResponseBase<PlaceInfo>>
+internal class GetUniversePlacesRequest : V1ListRequest<V1ListResponse<PlaceInfo>>
 {
     [JsonIgnore] public override HttpMethod HttpMethod { get; } = HttpMethod.Get;
 

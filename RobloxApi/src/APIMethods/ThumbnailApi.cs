@@ -55,7 +55,7 @@ public class ThumbnailApi : RobloxClientMethodsBase
     /// <param name="includeBackground">Specifies the existence of the generated thumbnails' background</param>
     /// <param name="isCircular">Specifies if the generated thumbnails should be circular</param>
     /// <returns>A v1 api list of <see cref="ThumbnailImageData" /></returns>
-    public async Task<OldListResponseBase<ThumbnailImageData>> GenerateFullBodyThumbnail(
+    public async Task<V1ListResponse<ThumbnailImageData>> GenerateFullBodyThumbnail(
         long[] userIds,
         RobloxFullBodyThumbnailSize size = RobloxFullBodyThumbnailSize.Size150x150,
         RobloxThumbnailFormat format = RobloxThumbnailFormat.PNG,
@@ -104,7 +104,7 @@ public class ThumbnailApi : RobloxClientMethodsBase
     /// <param name="format">Format of specified thumbnails</param>
     /// <param name="isCircular">Specifies if generated thumbnails should be circular</param>
     /// <returns>A v1 list of <see cref="ThumbnailImageData" /></returns>
-    public async Task<OldListResponseBase<ThumbnailImageData>> GenerateAssetsThumbnail(
+    public async Task<V1ListResponse<ThumbnailImageData>> GenerateAssetsThumbnail(
         long[] assetIds,
         RobloxAssetsV1ThumbnailSize size = RobloxAssetsV1ThumbnailSize.Size250x250,
         RobloxThumbnailReturnPolicy returnPolicy = RobloxThumbnailReturnPolicy.PlaceHolder,

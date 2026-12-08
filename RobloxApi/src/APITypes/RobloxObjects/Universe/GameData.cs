@@ -120,7 +120,7 @@ public class GameData
   public bool CreateVipServersAllowed { get; set; }
 
   [JsonPropertyName("universeAvatarType")]
-  public int UniverseAvatarType { get; set; }
+  public string? UniverseAvatarType { get; set; }
 
   [JsonPropertyName("genre")]
   public string? Genre { get; set; }

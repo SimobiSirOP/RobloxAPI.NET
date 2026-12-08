@@ -7,7 +7,7 @@ namespace RobloxCloudApi.APIRequests.Badges;
 
 [UserCookieAuth]
 [NoAuth]
-internal class GetBadgesFromUniverseRequest : OldListRequestBase<OldListResponseBase<RobloxBadge>>
+internal class GetBadgesFromUniverseRequest : V1ListRequest<V1ListResponse<RobloxBadge>>
 {
     [JsonIgnore] public override HttpMethod HttpMethod { get; } = HttpMethod.Get;
 

@@ -25,7 +25,7 @@ public class UsersApi : RobloxClientMethodsBase
     /// <param name="usernames">An array of roblox user usernames</param>
     /// <param name="excludeBannedUsers">Should it include banned users in search or not</param>
     /// <returns>An array of <see cref="RobloxUser" /></returns>
-    public async Task<OldListResponseBase<RobloxUser>> GetUsersFromUsernames(
+    public async Task<V1ListResponse<RobloxUser>> GetUsersFromUsernames(
         string[] usernames,
         bool excludeBannedUsers = true
     )
@@ -77,7 +77,7 @@ public class UsersApi : RobloxClientMethodsBase
     /// </summary>
     /// <param name="userId">A Roblox user id</param>
     /// <returns>An instance of <see cref="RobloxFullUser" /></returns>
-    public async Task<RobloxFullUser> GetFullUserFromId(
+    public async Task<RobloxFullUser> GetUserFullFromId(
         long userId)
     {
         return (await _client.ThrowIfNull().SendRequest(new GetUserFromIdRequest
@@ -85,7 +85,29 @@ public class UsersApi : RobloxClientMethodsBase
             UserId = userId
         }))!;
     }
+    
+    /// <inheritdoc cref="GetUserFullFromId"/>
+    public async Task<RobloxFullUser> GetFullUserFromId(long userId) => await GetUserFullFromId(userId);
 
+    /// <summary>
+    /// Searches users by keyword
+    /// </summary>
+    /// <param name="keyword">Keyword to search by</param>
+    /// <param name="limit">Limit. Available values: 10, 25, 50, 100</param>
+    /// <param name="cursor">Cursor to the specified page</param>
+    /// <returns>A v1 list of <see cref="RobloxUser"/></returns>
+    public async Task<V1ListResponse<RobloxUser>> SearchUsersByKeyword(string keyword, long limit = 10,
+        string? cursor = null)
+    {
+        return await _client.ThrowIfNull().SendRequest(new SearchUsersByKeywordsRequest()
+        {
+            Keyword = keyword,
+            Limit = limit,
+            Cursor = cursor
+        })!;
+    }
+    
+    
     /// <summary>
     ///     Generate a thumbnail for a user
     /// </summary>
@@ -296,6 +318,8 @@ public class UsersApi : RobloxClientMethodsBase
         return await SetUserRestrictionsInUniverse(userId, universeId, false, null, displayReason,
             privateReason ?? displayReason);
     }
+    
+    
     
     
 }

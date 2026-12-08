@@ -8,7 +8,7 @@ namespace RobloxCloudApi.APIRequests.UsersApi;
 
 [NoAuth]
 [UserCookieAuth]
-internal class GenerateAssetsThumbnailRequests : OldListRequestBase<OldListResponseBase<ThumbnailImageData>>
+internal class GenerateAssetsThumbnailRequests : V1ListRequest<V1ListResponse<ThumbnailImageData>>
 {
     [JsonIgnore] public RobloxAssetsV1ThumbnailSize? Size;
 

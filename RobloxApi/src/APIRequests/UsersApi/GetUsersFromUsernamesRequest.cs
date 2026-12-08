@@ -6,7 +6,7 @@ namespace RobloxCloudApi.APIRequests.UsersApi;
 
 [NoAuth]
 [UserCookieAuth]
-internal class GetUsersFromUsernamesRequest : OldListRequestBase<OldListResponseBase<RobloxUser>>
+internal class GetUsersFromUsernamesRequest : V1ListRequest<V1ListResponse<RobloxUser>>
 {
     [JsonIgnore] public override HttpMethod HttpMethod { get; } = HttpMethod.Post;
 

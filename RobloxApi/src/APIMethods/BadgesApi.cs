@@ -15,7 +15,7 @@ public class BadgesApi : RobloxClientMethodsBase
 
     #region Badges
 
-    public async Task<OldListResponseBase<RobloxBadge>> GetBadgesFromUniverse(
+    public async Task<V1ListResponse<RobloxBadge>> GetBadgesFromUniverse(
         long universeId,
         string? cursor = null,
         int maxPageSize = 10,
@@ -31,7 +31,7 @@ public class BadgesApi : RobloxClientMethodsBase
     }
 
     [MemberNotNull()]
-    public async Task<OldListResponseBase<RobloxBadgeIcon>> GetMultipleBadgeIcons(
+    public async Task<V1ListResponse<RobloxIconData>> GetMultipleBadgeIcons(
         long[] badgeIds,
         bool isCurcular = true,
         RobloxThumbnailFormat format = RobloxThumbnailFormat.PNG)

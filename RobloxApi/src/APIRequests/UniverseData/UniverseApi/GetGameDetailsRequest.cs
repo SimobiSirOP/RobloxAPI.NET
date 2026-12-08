@@ -6,7 +6,7 @@ namespace RobloxCloudApi.APIRequests.UniverseData.UniverseApi;
 
 [UserCookieAuth]
 [NoAuth]
-public class GetGameDetailsRequest : RequestBase<OldWrappedResponseBase<GameData>>
+public class GetGameDetailsRequest : V1ListRequest<V1ListResponse<GameData>>
 {
     public override HttpMethod HttpMethod => HttpMethod.Get;
 

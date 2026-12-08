@@ -5,7 +5,7 @@ namespace RobloxCloudApi.APITypes.TypeBases;
 /// <summary>
 ///     Used for v1 api lists
 /// </summary>
-public abstract class OldListRequestBase<T> : RequestBase<T>
+public abstract class V1ListRequest<T> : RequestBase<T>
 {
     [QueryParameter("cursor", true)] public string? Cursor { get; set; }
 

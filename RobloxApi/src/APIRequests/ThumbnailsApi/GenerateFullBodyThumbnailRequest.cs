@@ -8,7 +8,7 @@ namespace RobloxCloudApi.APIRequests.UsersApi;
 
 [UserCookieAuth]
 [NoAuth]
-internal class GenerateFullBodyThumbnailRequest : OldListRequestBase<OldListResponseBase<ThumbnailImageData>>
+internal class GenerateFullBodyThumbnailRequest : V1ListRequest<V1ListResponse<ThumbnailImageData>>
 {
     [JsonIgnore] public RobloxFullBodyThumbnailSize? Size;
 

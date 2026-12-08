@@ -23,7 +23,7 @@ public class UniverseApi : RobloxClientMethodsBase
     /// <param name="cursor">Cursor to next page  of places list</param>
     /// <param name="sortOrder">Sort order of list of places</param>
     /// <returns>A instance of <see cref="PlaceInfoList" /></returns>
-    public async Task<OldListResponseBase<PlaceInfo>> GetUniversePlaces(
+    public async Task<V1ListResponse<PlaceInfo>> GetUniversePlaces(
         long universeId,
         bool? isUniverseCreation = false,
         int maxPageSize = 10,
@@ -141,12 +141,34 @@ public class UniverseApi : RobloxClientMethodsBase
         }))!;
     }
     
-    public async Task<OldWrappedResponseBase<GameData>> GetGameDataFromUniverse(long[] universeIds, string? fields = null)
+    /// <summary>
+    /// Gets game data from a universe
+    /// </summary>
+    /// <param name="universeIds">A specified universe ids</param>
+    /// <param name="fields">Fields to include</param>
+    /// <returns>A V1List of <see cref="GameData"/></returns>
+    public async Task<V1ListResponse<GameData>> GetGameDataFromUniverses(long[] universeIds, string? fields = null, string pageToken = null)
     {
         return (await _client.ThrowIfNull().SendRequest(new GetGameDetailsRequest
         {
             UniverseIds = universeIds,
-            Fields = fields
+            Fields = fields,
         }))!;
+    }
+    
+    
+    /// <summary>
+    /// Gets game data from a single universe
+    /// </summary>
+    /// <param name="universeId">A specified universe id</param>
+    /// <param name="fields">Fields to include</param>
+    /// <returns>A instance of <see cref="GameData"/></returns>
+    public async Task<GameData?> GetGameDataFromUniverse(long universeId, string? fields = null)
+    {
+        var response = await GetGameDataFromUniverses([universeId], fields);
+
+        if (response.List.Any())
+            return response.List.First();
+        else return null;
     }
 }
